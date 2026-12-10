@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e6f2df">
   <title>Meow Meadow</title>
-  <meta name="description" content="Choose a handful of cartoon cats. Watch them blink, swish their tails, and take turns meowing in a little meadow.">
+  <meta name="description" content="Tap meow? to welcome another animated tabby to Meow Meadow and hear the cats meow.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -21,7 +21,6 @@
   <main class="meadow" aria-labelledby="meadow-title">
     <header class="meadow-heading">
       <h1 id="meadow-title"><span>Meow</span> <span>Meadow</span></h1>
-      <p>Pick a few cats and listen for a meow.</p>
     </header>
 
     <div class="scene">
@@ -35,36 +34,19 @@
         <span class="doodle bloom meadow-bloom"><i></i></span>
         <span class="doodle butterfly"><i></i></span>
       </div>
-      <div class="cats" id="cats" aria-hidden="true"></div>
+      <div class="cat-scroll" id="cat-scroll" tabindex="-1">
+        <div class="cats" id="cats" aria-hidden="true"></div>
+      </div>
     </div>
 
     <div class="meadow-controls">
-      <button class="button button-primary" id="choose-cats" type="button" aria-haspopup="dialog">
+      <button class="button" id="add-cat" type="button">
         <span class="paw" aria-hidden="true"><i></i></span>
-        Choose cats
+        meow?
       </button>
-      <p class="cat-count" id="cat-count" role="status">1 cat in the meadow</p>
+      <p class="visually-hidden" id="cat-count" role="status">1 cat in the meadow</p>
     </div>
   </main>
-
-  <dialog class="picker" id="cat-picker" aria-labelledby="picker-question">
-    <form id="cat-form" novalidate>
-      <div class="chat">
-        <span class="chat-avatar" aria-hidden="true"><img src="assets/tabby.webp" alt=""></span>
-        <h2 id="picker-question">How many cats should come out to play?</h2>
-      </div>
-      <label for="desired-count">Number of cats</label>
-      <div class="count-entry">
-        <input id="desired-count" type="number" min="1" max="12" step="1" inputmode="numeric" required autofocus aria-describedby="count-range count-error">
-        <p id="count-range">Pick 1 to 12.</p>
-      </div>
-      <p class="count-error" id="count-error" role="alert" hidden>Enter a whole number from 1 to 12.</p>
-      <div class="picker-actions">
-        <button class="button button-secondary" id="close-picker" type="button">Cancel</button>
-        <button class="button button-primary" type="submit">Let them in!</button>
-      </div>
-    </form>
-  </dialog>
 
   <template id="cat-template">
     <div class="cat">
