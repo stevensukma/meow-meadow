@@ -1,4 +1,4 @@
-Meow Meadow
+meow?
 
 Cat sprite artwork generated for this app with OpenAI ImageGen.
 Cat meow short by skymary on Freesound. CC0 1.0. Trimmed for playback.
