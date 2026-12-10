@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e6f2df">
   <title>Meow Meadow</title>
   <meta name="description" content="Tap meow? to welcome another animated tabby to Meow Meadow and hear the cats meow.">
@@ -11,33 +11,27 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="page-doodles" aria-hidden="true">
-    <span class="doodle paw corner-paw"><i></i></span>
-    <span class="doodle sparkle corner-sparkle"></span>
-    <span class="doodle grass corner-grass"><i></i></span>
-    <span class="doodle paw bottom-paw"><i></i></span>
-  </div>
-
   <main class="meadow" aria-labelledby="meadow-title">
+    <div class="meadow-doodles" aria-hidden="true">
+      <span class="doodle paw corner-paw"><i></i></span>
+      <span class="doodle sparkle corner-sparkle"></span>
+      <span class="doodle grass corner-grass"><i></i></span>
+      <span class="doodle paw bottom-paw"><i></i></span>
+      <span class="doodle sparkle gold-sparkle"></span>
+      <span class="doodle sparkle little-sparkle"></span>
+      <span class="doodle sparkle peach-sparkle"></span>
+      <span class="doodle grass left-tuft"><i></i></span>
+      <span class="doodle grass right-tuft"><i></i></span>
+      <span class="doodle paw grass-paw"><i></i></span>
+      <span class="doodle bloom meadow-bloom"><i></i></span>
+      <span class="doodle butterfly"><i></i></span>
+    </div>
+
     <header class="meadow-heading">
       <h1 id="meadow-title"><span>Meow</span> <span>Meadow</span></h1>
     </header>
 
-    <div class="scene">
-      <div class="scene-doodles" aria-hidden="true">
-        <span class="doodle sparkle gold-sparkle"></span>
-        <span class="doodle sparkle little-sparkle"></span>
-        <span class="doodle sparkle peach-sparkle"></span>
-        <span class="doodle grass left-tuft"><i></i></span>
-        <span class="doodle grass right-tuft"><i></i></span>
-        <span class="doodle paw grass-paw"><i></i></span>
-        <span class="doodle bloom meadow-bloom"><i></i></span>
-        <span class="doodle butterfly"><i></i></span>
-      </div>
-      <div class="cat-scroll" id="cat-scroll" tabindex="-1">
-        <div class="cats" id="cats" aria-hidden="true"></div>
-      </div>
-    </div>
+    <div class="cats" id="cats" aria-hidden="true"></div>
 
     <div class="meadow-controls">
       <button class="button" id="add-cat" type="button">

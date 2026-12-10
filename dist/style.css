@@ -11,7 +11,6 @@
   --ink: #253c2c;
   --cream: #fff8e5;
   --peach: #ffca90;
-  --page-inset: clamp(10px, 2.2vw, 34px);
   --display: "Meadow Display", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
   --body: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
 }
@@ -21,38 +20,31 @@
 }
 
 body {
-  position: relative;
-  min-block-size: 100vh;
-  min-block-size: 100svh;
   margin: 0;
-  display: grid;
-  place-items: center;
-  padding: clamp(54px, 9vh, 88px) 20px clamp(45px, 7vh, 68px);
+  overflow: hidden;
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse at 48% 43%, #fffdf245, transparent 68%),
-    linear-gradient(#79a88928 1px, transparent 1px),
-    linear-gradient(90deg, #79a88928 1px, transparent 1px);
-  background-position: center;
-  background-size: auto, 32px 32px, 32px 32px;
+    radial-gradient(ellipse at 51% 32%, #fffdf295, transparent 65%),
+    radial-gradient(ellipse at 86% 98%, #c9dfb8bc, transparent 63%),
+    radial-gradient(ellipse at 8% 100%, #c1dcb0a8, transparent 59%);
   font-family: var(--body);
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: var(--page-inset);
-  border: 1px solid #45685242;
-  border-radius: clamp(13px, 2vw, 24px) clamp(18px, 3vw, 35px) clamp(13px, 2vw, 24px) clamp(18px, 3vw, 35px);
-  box-shadow: 2px 2px #faffefab, inset 2px 2px #faffef85;
-  pointer-events: none;
 }
 
 .meadow {
   position: relative;
-  z-index: 1;
-  width: min(100%, 850px);
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding:
+    max(clamp(16px, 3.5dvh, 42px), env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(clamp(14px, 3.5dvh, 38px), calc(env(safe-area-inset-bottom) + 8px))
+    max(10px, env(safe-area-inset-left));
   text-align: center;
 }
 
@@ -62,7 +54,7 @@ body::before {
   gap: 0.19em;
   margin: 0;
   color: var(--ink);
-  font: 800 clamp(38px, 11vw, 118px)/1.02 var(--display);
+  font: 800 clamp(30px, min(11vw, 8.5dvh), 86px)/1.02 var(--display);
   letter-spacing: -0.052em;
 }
 
@@ -81,15 +73,9 @@ body::before {
   transform: rotate(3deg);
 }
 
-.scene {
-  --scene-height: min(clamp(242px, 48vw, 340px), 52svh);
-  position: relative;
-  height: var(--scene-height);
-  margin: 23px auto 7px;
-}
-
-.page-doodles, .scene-doodles {
+.meadow-doodles {
   position: absolute;
+  z-index: -1;
   inset: 0;
   pointer-events: none;
 }
@@ -251,48 +237,19 @@ body::before {
 .butterfly i::before { inset: 0 12px 5px 1px; border-radius: 75% 60% 36% 70%; transform: rotate(-10deg); }
 .butterfly i::after { inset: 4px 2px 4px 12px; border-radius: 60% 73% 67% 36%; transform: rotate(17deg); }
 
-.cat-scroll {
-  position: relative;
-  height: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-gutter: stable both-edges;
-}
-
 .cats {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: clamp(2px, 1.5vw, 12px);
-  width: min(100%, 650px);
-  min-height: 100%;
-  margin-inline: auto;
-  padding: 24px 8px 8px;
+  position: relative;
+  margin: clamp(6px, 1.5dvh, 16px) 0;
+  pointer-events: none;
 }
 
 .cat {
-  position: relative;
-  flex: none;
-  width: min(43%, 234px);
+  position: absolute;
+  left: var(--cat-x, 50%);
+  top: var(--cat-y, 50%);
+  width: var(--cat-size, min(67vw, 44dvh, 360px));
   aspect-ratio: 1;
-}
-
-.cats[data-count="1"] .cat {
-  width: min(80%, 330px, calc(var(--scene-height) - 32px));
-}
-
-.cats[data-size="group"] .cat {
-  width: min(29%, 156px);
-}
-
-.cats[data-count="4"] .cat {
-  width: min(22%, 156px);
-}
-
-.cats[data-size="crowd"] .cat {
-  width: min(15%, 108px);
+  transform: translate(-50%, -50%);
 }
 
 .cat-portrait {
@@ -325,8 +282,8 @@ body::before {
 
 .idle-ready .cat-animation {
   display: block;
-  background-image: url("assets/tabby-idle.webp");
-  animation: sprite 4.8s step-end infinite;
+  background-image: var(--idle-strip);
+  animation: idle-frames 4.8s steps(8, jump-none) infinite;
 }
 
 .idle-ready .cat-portrait img, .meow-ready .speaking .cat-portrait img {
@@ -338,26 +295,25 @@ body::before {
 
 .meow-ready .speaking .cat-animation {
   display: block;
-  background-image: url("assets/tabby-meow.webp");
-  animation: sprite 0.7s step-end 1 forwards;
+  background-image: var(--meow-strip);
+  animation: meow-frames 1.2s steps(8, jump-none) forwards;
 }
 
-@keyframes sprite {
-  0% { background-position: 0 0; }
-  12.5% { background-position: 14.285714% 0; }
-  25% { background-position: 28.571429% 0; }
-  37.5% { background-position: 42.857143% 0; }
-  50% { background-position: 57.142857% 0; }
-  62.5% { background-position: 71.428571% 0; }
-  75% { background-position: 85.714286% 0; }
-  87.5%, 100% { background-position: 100% 0; }
+@keyframes idle-frames {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@keyframes meow-frames {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
 }
 
 .speech {
   position: absolute;
   z-index: 1;
-  top: 3%;
-  left: 66%;
+  top: var(--speech-top, 6%);
+  left: calc(50% + var(--speech-offset, 0px));
   display: none;
   align-items: center;
   justify-content: center;
@@ -367,9 +323,9 @@ body::before {
   background: var(--cream);
   color: var(--ink);
   box-shadow: 1px 2px #8aa18554;
-  font: 800 clamp(14px, 2.1vw, 23px)/1 var(--display);
+  font: 800 clamp(12px, 2.1vw, 21px)/1 var(--display);
   white-space: nowrap;
-  transform: rotate(7deg);
+  transform: translateX(-50%) rotate(7deg);
 }
 
 .speech::after {
@@ -394,13 +350,6 @@ body::before {
   display: inline-flex;
 }
 
-.cats:not([data-size="few"]) .speech {
-  top: -12%;
-  left: 50%;
-  font-size: clamp(12px, 1.7vw, 17px);
-  transform: translateX(-50%) rotate(5deg);
-}
-
 .meadow-controls {
   display: grid;
   justify-items: center;
@@ -411,7 +360,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 0.55em;
-  min-height: 60px;
+  min-height: clamp(48px, 8dvh, 60px);
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 0.65em 1.35em 0.65em 1.2em;
@@ -448,8 +397,6 @@ body::before {
 }
 
 @media (max-width: 600px) {
-  .cats[data-size="crowd"] .cat { width: min(23%, 108px); }
-  .scene { margin-top: 24px; }
   .gold-sparkle { top: 31%; left: 5%; }
   .little-sparkle { top: 22%; left: 13%; }
   .peach-sparkle { right: 7%; bottom: 23%; }
@@ -462,15 +409,10 @@ body::before {
 
 @media (max-width: 390px) {
   .meadow-heading h1 { gap: 0.17em; }
-  .scene { margin-inline: -1px; }
   .corner-sparkle { top: 12%; }
-  .cats[data-count="4"] .cat { width: 42%; max-width: 115px; }
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
-  body { padding-block: 12px; }
-  .meadow-heading h1 { font-size: clamp(32px, 10svh, 52px); }
-  .scene { --scene-height: 49svh; margin-block: 12px 6px; }
   .button { min-height: 44px; padding-block: 0.4em; font-size: 20px; }
 }
 
